@@ -1,6 +1,6 @@
 # Configuration definitions for thorn CurvDerivs
 
-REQUIRES Loop
+REQUIRES Loop CFormX FiniteDiffX
 
 PROVIDES CurvDerivs
 {

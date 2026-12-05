@@ -1,8 +1,8 @@
 #ifndef CURVDERIVS_CURVTRANSDERIVS_HXX
 #define CURVDERIVS_CURVTRANSDERIVS_HXX
 
-#include <cx_derivsinline.hxx>
-#include <cx_powerinline.hxx>
+#include <cformx.hxx>
+#include <finitediffx_derivsinline.hxx>
 #include <loop_device.hxx>
 
 #include <array>
@@ -10,7 +10,8 @@
 
 namespace CurvDerivs {
 using namespace Loop;
-using namespace CXUtils;
+using namespace FiniteDiffX;
+using namespace CFormX;
 using namespace std;
 
 template <int CI, int CJ, int CK, int DORDER, typename T>

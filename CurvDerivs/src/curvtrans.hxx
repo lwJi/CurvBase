@@ -1,7 +1,7 @@
 #ifndef CURVDERIVS_CURVTRANS_HXX
 #define CURVDERIVS_CURVTRANS_HXX
 
-#include <cx_powerinline.hxx>
+#include <cformx.hxx>
 #include <loop_device.hxx>
 
 #include <array>
@@ -9,7 +9,7 @@
 
 namespace CurvDerivs {
 using namespace Loop;
-using namespace CXUtils;
+using namespace CFormX;
 using namespace std;
 
 template <int CI, int CJ, int CK, typename T>

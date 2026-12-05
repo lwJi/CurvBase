@@ -1,8 +1,8 @@
+#include <cformx.hxx>
 #include <curvtrans.hxx>
 #include <curvtransderivs.hxx>
-#include <cx_derivsGF3D5.hxx>
-#include <cx_powerinline.hxx>
-#include <cx_utils.hxx>
+#include <finitediffx_derivsGF3D5.hxx>
+#include <finitediffx_gf3d5factory.hxx>
 #include <loop_device.hxx>
 
 #include <cctk.h>
@@ -97,7 +97,7 @@ extern "C" void TestSpherical_RHS(CCTK_ARGUMENTS) {
                                     1. / CCTK_DELTA_SPACE(2)};
 
   const GF3D2layout layout2(cctkGH, {1, 1, 1});
-  const GF3D5layout layout5 = CXUtils::get_GF3D5layout<1, 1, 1>(cctkGH);
+  const GF3D5layout layout5 = FiniteDiffX::get_GF3D5layout<1, 1, 1>(cctkGH);
 
   const array<const CCTK_REAL *, 9> gf_Jac{cJ1x, cJ1y, cJ1z, cJ2x, cJ2y,
                                            cJ2z, cJ3x, cJ3y, cJ3z};
@@ -112,7 +112,7 @@ extern "C" void TestSpherical_RHS(CCTK_ARGUMENTS) {
     // allocate temporary GF3D5 gfs
     const int ntmps = 9;
     int itmp = 0;
-    CXUtils::GF3D5Factory<CCTK_REAL> fct(layout5, ntmps, itmp);
+    FiniteDiffX::GF3D5Factory<CCTK_REAL> fct(layout5, ntmps, itmp);
     const auto tl_duCart = fct.make_vec_gf();
     const auto tl_dduCart = fct.make_smat_gf();
     if (itmp != ntmps)
@@ -163,7 +163,7 @@ extern "C" void TestSpherical_RHS(CCTK_ARGUMENTS) {
     // allocate temporary GF3D5 gfs
     const int ntmps = 18;
     int itmp = 0;
-    CXUtils::GF3D5Factory<CCTK_REAL> fct(layout5, ntmps, itmp);
+    FiniteDiffX::GF3D5Factory<CCTK_REAL> fct(layout5, ntmps, itmp);
     const auto tl_duSph = fct.make_vec_gf();
     const auto tl_dduSph = fct.make_smat_gf();
     const auto tl_duCart = fct.make_vec_gf();
@@ -174,8 +174,8 @@ extern "C" void TestSpherical_RHS(CCTK_ARGUMENTS) {
     itmp = -1;
 
     // Derivatives of Spherical Coordinate
-    CXUtils::calc_derivs2nd<1, 1, 1>(grid, layout5, tl_duSph, tl_dduSph,
-                                     layout2, u, invDxyz, deriv_order);
+    FiniteDiffX::calc_derivs2nd<1, 1, 1>(grid, layout5, tl_duSph, tl_dduSph,
+                                         layout2, u, invDxyz, deriv_order);
 
     if (use_jacobian) {
 
