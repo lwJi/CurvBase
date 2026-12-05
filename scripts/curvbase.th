@@ -178,4 +178,5 @@ UtilForge/FiniteDiffX
 CurvBase/CurvBase
 CurvBase/CurvDerivs
 #CurvBase/TestCurvBase
+CurvBase/TestScalarWave
 CurvBase/TestSpherical
